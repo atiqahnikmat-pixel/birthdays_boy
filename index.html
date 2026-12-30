@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To the Man My Heart Chose</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body class="locked">
+
+    <!-- PASSWORD ENTRANCE -->
+    <div id="lockScreen">
+        <div class="lock-box">
+            <div class="lock-icon">♡</div>
+
+            <p class="small-text">A LITTLE SECRET</p>
+
+            <h1>For Your Eyes Only</h1>
+
+            <p>
+                Somewhere on the internet,
+                there is a little place made just for you.
+            </p>
+
+            <form id="passwordForm">
+                <input type="password"
+                       id="password"
+                       placeholder="Enter our secret date"
+                       aria-label="Secret password"
+                       required>
+
+                <button type="submit">
+                    Unlock My Heart ♡
+                </button>
+
+                <p id="errorMessage" role="status"></p>
+            </form>
+
+            <small>Hint: Our first date (DDMM)</small>
+        </div>
+    </div>
+
+    <!-- FLOATING HEARTS -->
+    <div id="hearts" aria-hidden="true"></div>
+
+    <!-- BACKGROUND MUSIC -->
+    <audio id="backgroundMusic" loop preload="none">
+        <source src="music/love-song.mp3" type="audio/mpeg">
+    </audio>
+
+    <main id="mainWebsite" hidden>
+
+        <!-- NAVIGATION -->
+        <nav>
+            <a href="#home" class="logo">For Him ♡</a>
+
+            <div class="nav-links">
+                <a href="#memories">Memories</a>
+                <a href="#letter">Letter</a>
+                <a href="#wish">Wish</a>
+            </div>
+
+            <button id="musicButton"
+                    onclick="toggleMusic()"
+                    aria-label="Play music">
+                ♫
+            </button>
+        </nav>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+                <p class="eyebrow">TODAY IS YOUR DAY</p>
+
+                <h1>
+                    Sanah Helwah,
+                    <span>My Slytherin.</span>
+                </h1>
+
+                <p class="hero-description">
+                    To the man my heart chose,
+                    the reason behind my smiles,
+                    and my favourite person in this world.
+                </p>
+
+                <a href="#memories" class="button">
+                    Begin Our Little Journey ↓
+                </a>
+            </div>
+
+            <div class="hero-photo">
+                <img src="images/boyfriend.jpg"
+                     alt="My favourite person">
+            </div>
+
+        </section>
+
+        <!-- LOVE COUNTER -->
+        <section class="counter-section reveal">
+
+            <p class="eyebrow">EVER SINCE WE MET</p>
+
+            <h2>Every Moment With You</h2>
+
+            <div class="counter-grid">
+
+                <div class="counter-box">
+                    <span id="days">0</span>
+                    <p>Days</p>
+                </div>
+
+                <div class="counter-box">
+                    <span id="hours">0</span>
+                    <p>Hours</p>
+                </div>
+
+                <div class="counter-box">
+                    <span id="minutes">0</span>
+                    <p>Minutes</p>
+                </div>
+
+                <div class="counter-box">
+                    <span id="seconds">0</span>
+                    <p>Seconds</p>
+                </div>
+
+            </div>
+
+            <p>And I would still choose you.</p>
+
+        </section>
+
+        <!-- MEMORIES -->
+        <section class="memories-section reveal" id="memories">
+
+            <p class="eyebrow">OUR LITTLE MEMORIES</p>
+
+            <h2>Moments I Want to Keep Forever</h2>
+
+            <div class="gallery">
+
+                <button class="polaroid"
+                        onclick="openPhoto(this)">
+                    <img src="images/memory1.jpg"
+                         alt="Our beautiful memory">
+                    <span>Where it all began ♡</span>
+                </button>
+
+                <button class="polaroid"
+                        onclick="openPhoto(this)">
+                    <img src="images/memory2.jpg"
+                         alt="A happy moment together">
+                    <span>My favourite smile.</span>
+                </button>
+
+                <button class="polaroid"
+                        onclick="openPhoto(this)">
+                    <img src="images/memory3.jpg"
+                         alt="A precious memory">
+                    <span>Little moments, big feelings.</span>
+                </button>
+
+                <button class="polaroid"
+                        onclick="openPhoto(this)">
+                    <img src="images/memory4.jpg"
+                         alt="Another memory together">
+                    <span>More memories to come.</span>
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- PHOTO POPUP -->
+        <dialog id="photoModal">
+            <button class="close-photo"
+                    onclick="closePhoto()"
+                    aria-label="Close photo">✕</button>
+
+            <img id="expandedPhoto" alt="">
+            <p id="photoCaption"></p>
+        </dialog>
+
+        <!-- REASONS I LOVE YOU -->
+        <section class="reasons-section reveal">
+
+            <p class="eyebrow">IT'S ALWAYS BEEN YOU</p>
+
+            <h2>Little Reasons Why I Love You</h2>
+
+            <p>Tap each card to reveal a little message.</p>
+
+            <div class="reasons-grid">
+
+                <button class="reason-card"
+                        data-message="Because your presence makes ordinary days feel special.">
+                    <span>♡</span>
+                    Your Presence
+                </button>
+
+                <button class="reason-card"
+                        data-message="Because seeing you happy makes my heart happy too.">
+                    <span>♡</span>
+                    Your Smile
+                </button>
+
+                <button class="reason-card"
+                        data-message="Because the little things you do mean more than you realise.">
+                    <span>♡</span>
+                    Your Effort
+                </button>
+
+                <button class="reason-card"
+                        data-message="Because I love the person you are, not just the things you do for me.">
+                    <span>♡</span>
+                    Simply You
+                </button>
+
+            </div>
+
+            <p id="reasonMessage" aria-live="polite">
+                Every little thing about you matters to me.
+            </p>
+
+        </section>
+
+        <!-- LOVE LETTER -->
+        <section class="letter-section reveal" id="letter">
+
+            <p class="eyebrow">WORDS FROM MY HEART</p>
+
+            <h2>A Letter Only for You</h2>
+
+            <button class="envelope"
+                    id="envelope"
+                    onclick="openLetter()"
+                    aria-label="Open love letter"
+                    aria-expanded="false">
+
+                <span class="envelope-paper"></span>
+                <span class="envelope-flap"></span>
+                <span class="wax-seal">♡</span>
+
+            </button>
+
+            <p id="letterInstruction">
+                Tap the envelope to open.
+            </p>
+
+            <article id="loveLetter" hidden>
+
+                <h3>My Dearest Love,</h3>
+
+                <p>
+                    Sanah Helwah to the man who holds
+                    such a special place in my heart.
+                </p>
+
+                <p>
+                    On your special day, I hope life gives
+                    you every beautiful thing that you deserve.
+                    May your dreams come true, your worries
+                    become lighter, and your heart always
+                    be surrounded by happiness.
+                </p>
+
+                <p>
+                    Thank you for being yourself and for
+                    becoming such a meaningful part of my life.
+                    I am proud of the person you are and the
+                    person you are becoming.
+                </p>
+
+                <p>
+                    No matter where life takes us, I hope
+                    we continue creating beautiful memories
+                    together.
+                </p>
+
+                <p>
+                    Sanah Helwah, Abiyyyy.
+                    I hope today reminds you how loved
+                    and appreciated you truly are.
+                </p>
+
+                <div class="signature">
+                    With all my love,<br>
+                    Your Gryfindor ♡
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- BIRTHDAY CAKE -->
+        <section class="wish-section reveal" id="wish">
+
+            <p class="eyebrow">YOUR SPECIAL MOMENT</p>
+
+            <h2>Close Your Eyes & Make a Wish</h2>
+
+            <div class="cake">
+
+                <div class="candle">
+                    <div class="flame" id="flame"></div>
+                </div>
+
+                <div class="cake-top"></div>
+                <div class="cake-middle"></div>
+                <div class="cake-bottom"></div>
+                <div class="cake-plate"></div>
+
+            </div>
+
+            <button id="wishButton"
+                    onclick="blowCandle()">
+                Blow the Candle
+            </button>
+
+            <p id="wishMessage" aria-live="polite"></p>
+
+        </section>
+
+        <!-- FINAL SURPRISE -->
+        <section class="final-section reveal">
+
+            <img src="images/together.jpg"
+                 alt="A special picture of us together">
+
+            <p class="eyebrow">MY FAVOURITE PERSON</p>
+
+            <h2>
+                In Every Universe,<br>
+                I'd Choose You.
+            </h2>
+
+            <p>
+                Sanah Helwah to my favourite man.
+                Here's to more laughter, adventures,
+                and beautiful memories together.
+            </p>
+
+            <span class="final-heart">♡</span>
+
+            <button onclick="launchConfetti()">
+                One More Surprise
+            </button>
+
+        </section>
+
+        <footer>
+            Made with love, just for you. ♡
+            <br>
+            Your Gryfindor ♡.
+        </footer>
+
+    </main>
+
+</body>
+</html>
